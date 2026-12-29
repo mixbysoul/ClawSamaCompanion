@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+app/node_modules/
+app/package-lock.json
+package-lock.json
+pnpm-lock.yaml
+
+# Build outputs
+app/dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+
+
+# Platform sub-package binaries (placed by CI)
+npm/win32-x64/claw-sama.exe
+npm/darwin-arm64/claw-sama
+npm/darwin-x64/claw-sama
+
+# Runtime / generated data
+prefs.json
+.tmp-tts-*/
+app/public/persona-screenshot.png
+screen-observation.png

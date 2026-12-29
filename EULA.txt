@@ -1,0 +1,287 @@
+ClawSamaCompanion by SoUL ver 1.0 — 사용자 동의 / User Agreement
+================================================================
+
+[한국어]
+
+아래 내용을 끝까지 읽고, 동의 화면에서 "동의합니다"를 직접 선택해야만 설치를 계속할 수 있습니다.
+"동의하지 않습니다"를 선택하거나 동의하지 않으면 설치는 진행되지 않으니 설치를 취소해 주세요.
+"동의합니다"를 선택하는 것은 아래 책임 조항을 포함해 모든 내용에 동의한다는 뜻입니다.
+
+================================================================
+★★★ 가장 중요: SSH 서버 연결 주의사항 ★★★
+================================================================
+
+Companion을 Muse 등 AI 에이전트와 SSH로 연결한다는 것은, 그 에이전트에게
+이 PC에 원격으로 접속해 명령을 실행할 수 있는 권한을 주는 것과 같습니다.
+편리한 만큼 위험도 큽니다. 아래를 반드시 지켜 주세요.
+
+1. SSH 원격 로그인을 켜면, 접속 권한을 가진 사람은 이 PC의 파일을 읽고
+   쓰고 지우고, 프로그램을 실행하고, 설정을 바꿀 수 있습니다. 에이전트에게
+   SSH를 허용하는 것은 사실상 PC 제어 권한을 맡기는 것입니다.
+
+2. SSH는 인터넷에 직접 열지 마세요. Tailscale 같은 사설망(VPN) 안에서만
+   접속할 수 있게 하고, 공유기 포트 포워딩으로 SSH 포트(22번 등)를 외부에
+   공개하지 마세요. 공개된 SSH 서버는 전 세계에서 자동 로그인 공격을 받습니다.
+
+3. 비밀번호 로그인보다 공개키 인증을 사용하세요. 가능하면 비밀번호 로그인은
+   끄고, 개인키 파일은 누구에게도 보내지 마세요. 모르는 기기·계정의 접속
+   요청은 절대 승인하지 마세요.
+
+4. 에이전트에게도 최소 권한만 주세요. 관리자(Admin) 계정 공유는 피하고,
+   삭제·설치·외부 전송 같은 작업은 실행 전에 본인 확인을 거치게 하세요.
+   에이전트가 제안한 명령을 이해하지 못한 채 승인하지 마세요.
+
+5. 쓰지 않을 때는 SSH 원격 로그인과 Tailscale 연결을 끄세요. 접속 기록을
+   가끔 확인하고, 낯선 로그인·새 예약 작업·새 SSH 키가 보이면 즉시
+   연결을 끊고 점검하세요.
+
+6. (선택) 네트워크 보안 스킬 설치 안내
+   원하시면 Muse 에이전트에게 네트워크 보안 스킬 설치를 요청할 수 있습니다.
+   예: "네트워크 보안 스킬(blue-team-defense, network-security)을 설치하고
+   SSH/Tailscale 설정을 점검해줘. 설정을 바꾸기 전에는 먼저 물어봐."
+   - blue-team-defense: 시스템 강화, 보안 기준선·이상 변화 모니터링
+   - network-security: 네트워크 트래픽 분석, 방화벽 설정 점검
+   이 스킬들은 자동 설치되지 않으며, 설치·점검·변경은 사용자의 요청과
+   확인을 거쳐 진행하는 것을 권장합니다. 스킬 설치가 안전을 보장하지는
+   않으므로, 위 1~5번 수칙을 함께 지켜 주세요.
+
+위 내용을 이해하고, SSH 연결의 위험과 책임을 본인이 감수하는 경우에만
+SSH 서버 연결을 사용해 주세요. 잘 모르겠다면 SSH를 켜지 말고, 로컬
+모델이나 다른 연결 방식부터 사용해 주세요.
+================================================================
+
+================================================================
+★★★ 배포자 책임 없음 — 반드시 읽고 동의해 주세요 ★★★
+================================================================
+
+배포자(SoUL, 이하 "배포자")는 어떠한 책임도 지지 않습니다.
+
+본 소프트웨어는 "있는 그대로(AS IS)" 제공되며, 배포자는 명시적이든 묵시적이든
+어떠한 보증도 하지 않습니다. 상품성, 특정 목적에의 적합성, 권리 비침해에 대한
+보증을 포함하되 이에 한정되지 않습니다.
+
+설치·사용·연결·설정 변경으로 인해 발생하는 모든 결과는 전적으로 사용자 본인의
+책임입니다. 여기에는 다음이 포함되며, 이에 한정되지 않습니다.
+
+- 데이터·파일의 손실, 손상, 삭제, 유출
+- 보안 사고, 무단 접속, 악성코드 감염, 계정 탈취 (SSH/Tailscale 연결 포함)
+- PC·운영체제·다른 프로그램의 오작동, 손상, 성능 저하
+- API 키·계정·쿼터 사용으로 발생하는 요금, 과금, 계정 정지·제한
+- 개인정보·음성·화면 정보가 외부 서비스로 전송되어 발생하는 문제
+- AI 에이전트가 실행한 명령, 삭제·설치·외부 전송 등 모든 작업의 결과
+- 생성된 음성·영상·텍스트 등 생성물의 사용·공개로 인한 법적·사회적 문제
+- 음성 복제, 캐릭터·에셋 사용으로 인한 저작권·초상권 등 권리 침해
+- 직접적·간접적·부수적·특별·결과적 손해, 이익 손실, 사업 중단
+
+배포자는 위와 같은 손해에 대해 계약, 불법행위, 그 밖의 어떠한 법적 근거로도
+책임지지 않으며, 손해 가능성을 사전에 알았더라도 마찬가지입니다. 법령상 책임을
+완전히 배제할 수 없는 경우에도, 배포자의 책임은 관련 법령이 허용하는 최소
+범위로 제한됩니다.
+
+위 내용에 동의하지 않으면 "동의하지 않습니다"를 선택하고 설치를 취소해 주세요.
+"동의합니다"를 선택하고 설치를 계속하는 경우, 사용자는 위 책임 조항을 이해하고
+모든 위험과 책임을 본인이 감수하는 데 동의한 것으로 봅니다.
+================================================================
+
+1. 라이선스
+   - ClawSamaCompanion(이하 "Companion")은 MIT 라이선스로 배포됩니다.
+   - Companion은 오픈소스 프로젝트 claw-sama(luckybugqqq)와 OpenClaw(OpenClaw Foundation)를
+     기반으로 개발되었으며, 원본 저작권 고지와 라이선스 전문은 설치 폴더의 LICENSE 파일에
+     그대로 유지됩니다.
+   - SoUL이 추가·변경한 부분에 대한 저작권은 Copyright (c) 2026 SoUL (soulnation@gmail.com)에
+     있으며, 역시 MIT 라이선스로 배포됩니다.
+   - 내장 VRM 모델·애니메이션·BGM 등 에셋은 코드 라이선스와 별도 조건이 적용될 수 있습니다.
+     상업적 이용 전 각 에셋의 조건을 직접 확인해 주세요.
+
+2. 보증 없음 / 배포자 책임 없음
+   - 본 소프트웨어는 "있는 그대로" 제공되며, 배포자는 어떠한 보증도 하지 않습니다.
+   - 배포자는 어떠한 책임도 지지 않습니다. 데이터 손실, 보안 사고, 계정 문제,
+     비용, 생성물 사용 등 설치·사용으로 발생하는 모든 결과는 사용자 책임입니다.
+     자세한 내용은 위 "배포자 책임 없음" 조항을 따릅니다.
+
+3. 데이터와 개인정보
+   - Companion은 기본적으로 사용자의 PC 안에서 실행됩니다. 설정·대화 큐·로그는 설치 폴더에
+     로컬로 저장되며, 개발자에게 자동 전송되지 않습니다.
+   - 단, 선택한 두뇌(에이전트)와 음성 엔진에 따라 입력한 텍스트·음성이 외부 서비스로
+     전송될 수 있습니다. 예: Muse, Gemini, Claude, Grok, Edge TTS, Qwen TTS.
+     각 서비스의 개인정보처리방침과 이용약관을 확인해 주세요.
+   - 화면 관찰, 카메라, 마이크(음성 인식) 기능은 켜진 경우에만 동작합니다.
+     기본값은 꺼짐이며, 설정에서 직접 켜야 합니다. 켜기 전 주변 사람의 동의 등
+     필요한 조치를 취해 주세요.
+
+4. API 키와 계정 책임
+   - Gemini/Claude CLI 로그인, Grok·Qwen 등 API 키 발급과 사용 요금, 쿼터 관리는
+     사용자 본인의 책임입니다.
+   - API 키는 환경변수 사용을 권장합니다. 설정 파일에 입력한 키는 평문으로 저장될 수 있으니
+     백업·공유 시 주의해 주세요.
+
+5. 음성·캐릭터 사용 책임
+   - GPT-SoVITS 등 음성 복제 기능을 사용할 경우, 원본 음성 소유자의 권리를 침해하지 않도록
+     본인이 권리를 가진 음성만 사용해 주세요.
+   - 생성된 음성·영상·텍스트의 사용과 공개에 대한 책임은 사용자에게 있습니다.
+
+6. 자동 시작과 네트워크
+   - 설치 시 로그인 자동 시작(예약 작업/시작 프로그램)이 등록될 수 있으며, 설치 옵션에서
+     끌 수 있습니다.
+   - Companion은 로컬 포트(18765, 18766, 18789 등)를 사용합니다. 방화벽 안내가 뜨면
+     로컬 네트워크 범위에서만 허용하는 것을 권장합니다.
+
+7. 제거
+   - Windows "설치된 앱"에서 제거할 수 있습니다. 설정·로그 등 사용자 데이터는
+     제거 시 함께 지울지 설치 프로그램이 묻습니다.
+
+위 모든 내용, 특히 SSH 주의사항과 배포자 책임 없음 조항을 이해하고 동의하는 경우에만
+"동의합니다"를 선택해 주세요. 동의하지 않으면 설치를 취소해 주세요.
+
+문의: soulnation@gmail.com
+Instagram: @mixbysoul / YouTube: SoulSweetHoney, mixbysoul / Spotify: SoulSweetHoney, mixbysoul / Threads: @mixbysoul
+
+================================================================
+
+[English]
+
+Read the following in full. Installation can continue only if you personally select
+"I agree" on the agreement screen. If you select "I do not agree" or do not agree,
+installation will not proceed; please cancel. Selecting "I agree" means you agree to
+all of the following, including the liability clause below.
+
+================================================================
+★★★ MOST IMPORTANT: SSH SERVER CONNECTION WARNING ★★★
+================================================================
+
+Connecting Companion to an AI agent such as Muse over SSH means giving
+that agent remote access to this PC, including the ability to run commands.
+It is convenient, but it carries real risk. Please follow the rules below.
+
+1. If SSH remote login is enabled, anyone with access can read, write, and
+   delete files on this PC, run programs, and change settings. Allowing an
+   agent to use SSH is effectively handing it control of your PC.
+
+2. Never expose SSH directly to the internet. Allow access only inside a
+   private network (VPN) such as Tailscale, and do not publish the SSH port
+   (e.g. port 22) through router port forwarding. Public SSH servers receive
+   automated login attacks from all over the world.
+
+3. Use public-key authentication instead of password login. Disable password
+   login if possible, never send your private key file to anyone, and never
+   approve connection requests from unknown devices or accounts.
+
+4. Give the agent only the minimum permissions it needs. Avoid sharing an
+   administrator account, and require your confirmation before destructive or
+   external actions such as deleting, installing, or sending data. Do not
+   approve commands you do not understand.
+
+5. Turn off SSH remote login and the Tailscale connection when not in use.
+   Check access logs from time to time. If you see unfamiliar logins, new
+   scheduled tasks, or new SSH keys, disconnect immediately and investigate.
+
+6. (Optional) Network security skills
+   If you wish, you can ask your Muse agent to install network security
+   skills. For example: "Install the network security skills
+   (blue-team-defense, network-security) and check my SSH/Tailscale setup.
+   Ask me before changing any settings."
+   - blue-team-defense: system hardening, security baselines, change monitoring
+   - network-security: network traffic analysis, firewall configuration review
+   These skills are not installed automatically. Installation, checks, and
+   changes should proceed only at your request and with your confirmation.
+   Installing a skill does not guarantee safety, so keep following rules 1-5.
+
+Use an SSH server connection only if you understand the above and accept the
+risk and responsibility yourself. If you are unsure, do not enable SSH;
+start with a local model or another connection method instead.
+================================================================
+
+================================================================
+★★★ NO LIABILITY OF THE DISTRIBUTOR — READ AND AGREE ★★★
+================================================================
+
+The distributor (SoUL, the "Distributor") bears no liability whatsoever.
+
+This software is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to warranties of merchantability, fitness
+for a particular purpose, and non-infringement.
+
+All consequences arising from installation, use, connection, or configuration
+changes are solely your own responsibility. This includes, without limitation:
+
+- Loss, corruption, deletion, or leakage of data and files
+- Security incidents, unauthorized access, malware infection, or account
+  compromise (including SSH/Tailscale connections)
+- Malfunction, damage, or degraded performance of your PC, operating system,
+  or other programs
+- Charges, billing, or account suspension/restriction from API keys, accounts,
+  or quota use
+- Problems arising from personal data, voice, or screen information being sent
+  to external services
+- Results of all actions performed by an AI agent, including commands,
+  deletion, installation, and external transmission
+- Legal or social problems from using or publishing generated voice, video,
+  text, or other output
+- Infringement of copyright, portrait, or other rights through voice cloning
+  or use of characters/assets
+- Direct, indirect, incidental, special, or consequential damages, loss of
+  profit, or business interruption
+
+The Distributor is not liable for any such damages under contract, tort, or any
+other legal theory, even if advised of the possibility of such damages. Where
+liability cannot be fully excluded by law, the Distributor's liability is
+limited to the minimum extent permitted by applicable law.
+
+If you do not agree with the above, select "I do not agree" and cancel the
+installation. By selecting "I agree" and continuing, you acknowledge that you
+understand this liability clause and accept all risks and responsibility yourself.
+================================================================
+
+1. License
+   - ClawSamaCompanion ("Companion") is distributed under the MIT License.
+   - Companion is built on the open-source projects claw-sama (luckybugqqq) and
+     OpenClaw (OpenClaw Foundation). Their copyright notices and license texts are
+     preserved in the LICENSE file in the installation folder.
+   - SoUL's additions and modifications are Copyright (c) 2026 SoUL
+     (soulnation@gmail.com), also distributed under the MIT License.
+   - Bundled VRM models, animations, and BGM assets may be subject to separate terms.
+     Check each asset's terms before commercial use.
+
+2. No Warranty / No Liability of the Distributor
+   - This software is provided "as is", without warranty of any kind.
+   - The Distributor bears no liability whatsoever. All consequences of
+     installation and use, including data loss, security incidents, account
+     issues, costs, and use of generated output, are your responsibility.
+     See the "NO LIABILITY OF THE DISTRIBUTOR" clause above for details.
+
+3. Data and Privacy
+   - Companion runs on your PC. Settings, conversation queues, and logs are stored
+     locally in the installation folder and are not automatically sent to the developer.
+   - Depending on the brain (agent) and voice engine you select, your text and voice
+     may be sent to external services (e.g., Muse, Gemini, Claude, Grok, Edge TTS,
+     Qwen TTS). Review each service's privacy policy and terms.
+   - Screen observation, camera, and microphone (speech recognition) features work
+     only when enabled. They are off by default and must be turned on in Settings.
+     Obtain consent from people around you before enabling them where required.
+
+4. API Keys and Accounts
+   - Gemini/Claude CLI logins, API keys (Grok, Qwen, etc.), usage fees, and quota
+     management are your responsibility.
+   - Environment variables are recommended for API keys. Keys entered in settings
+     may be stored in plain text; take care when backing up or sharing.
+
+5. Voice and Character Use
+   - When using voice-cloning features such as GPT-SoVITS, use only voices you have
+     the rights to use.
+   - You are responsible for the use and publication of generated voice, video, and text.
+
+6. Auto-start and Network
+   - Installation may register auto-start on login; you can disable it in the
+     installer options.
+   - Companion uses local ports (18765, 18766, 18789, etc.). If a firewall prompt
+     appears, allowing local-network access only is recommended.
+
+7. Uninstall
+   - You can uninstall from Windows "Installed apps". The uninstaller asks whether
+     to also remove user data such as settings and logs.
+
+Select "I agree" only if you understand and agree to all of the above, in particular
+the SSH warning and the no-liability clause. If you do not agree, cancel the installation.
+
+Contact: soulnation@gmail.com
+Instagram: @mixbysoul / YouTube: SoulSweetHoney, mixbysoul / Spotify: SoulSweetHoney, mixbysoul / Threads: @mixbysoul

@@ -1,0 +1,37 @@
+# Personal settings, keys, logs — never commit
+claw_sama_settings.json
+claw_sama_camera_state.json
+claw_sama_window_state.json
+to_muse_queue.json
+persona_queue/
+logs/
+*.log
+.env
+.env.*
+*.key
+*.pem
+
+# Backups and local state
+backup_*/
+.claw_viewer_profile/
+downloads/
+__pycache__/
+*.pyc
+*.bak
+*.bak2
+*.bak-*
+
+# Dependencies and build output
+node_modules/
+target/
+dist/
+claw-sama-win32-x64/
+
+# Large bundled engines and assets (distributed via installer / upstream)
+GPT-SoVITS/
+Open-LLM-VTuber/
+voicevox_engine/
+ffmpeg/
+*.exe
+*.zip
+*.vrm

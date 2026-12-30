@@ -18,6 +18,7 @@ import collections
 import json
 import os
 import queue
+import random
 import shutil
 import re
 import struct
@@ -366,30 +367,127 @@ def check_ollama_online() -> bool:
         return False
 
 
+# --- Idle lines: curated Korean pool (2026-12-30) ---
+# Ollama free generation looped on one topic ("member education plan") and mixed
+# in Chinese/emoji, so idle lines now rotate through a fixed pool instead.
+# Shuffle-bag: every line is used once before any repeat; no back-to-back repeat.
+_IDLE_POOL_COMMON = [
+    "{user}, 물 한 잔 마시고 잠깐 쉬어가요.",
+    "{user}, 어깨 한번 쭉 펴고 스트레칭해요.",
+    "{user}, 오늘도 차분하게 잘 가고 있어요.",
+    "{user}, 눈 잠깐 감고 깊게 숨 쉬어봐요.",
+    "{user}, 좋아하는 음악 한 곡 틀어볼까요?",
+    "{user}, 자세 바로 하고 허리 펴봐요.",
+    "{user}, 커피 한 모금 어때요, 너무 늦지 않게요.",
+    "{user}, 창밖 한번 보고 기분 환기해요.",
+    "{user}, 오늘 채널 반응도 슬쩍 확인해봐요.",
+    "{user}, 무리하지 말고 속도 조절해요.",
+    "{user}, 손목 살살 돌려서 풀어줘요.",
+    "{user}, 지금 이 페이스면 충분해요.",
+    "{user}, 잠깐 일어나서 한 바퀴 걸어봐요.",
+    "{user}, 목이 마르면 물부터 챙겨요.",
+    "{user}, 오늘 할 일 하나씩 지워나가요.",
+    "{user}, 좋은 아이디어는 쉬는 중에 와요.",
+    "{user}, 화면에서 눈 떼고 멀리 봐요.",
+    "{user}, 응원하고 있어요, 천천히 가요.",
+    "{user}, 간식 하나 먹고 힘내요.",
+    "{user}, 오늘 날씨에 맞는 옷 챙겼어요?",
+    "{user}, 플레이리스트 하나 골라볼까요?",
+    "{user}, 집중 잘 되고 있어요, 이대로 가요.",
+    "{user}, 잠깐 멍 때리는 것도 일이에요.",
+    "{user}, 허리 아프기 전에 자세 바꿔요.",
+    "{user}, 오늘도 멋진 하루 만들고 있어요.",
+    "{user}, 물 마시는 거 잊지 마세요.",
+    "{user}, 숨 한번 고르고 다시 시작해요.",
+    "{user}, 작은 성과도 꼭 챙겨서 기뻐해요.",
+    "{user}, 좋아하는 곡 볼륨 살짝 올려봐요.",
+    "{user}, 오늘 컨디션 어때요, 무리 없어요?",
+    "{user}, 잠깐 쉬면 다음 집중이 더 잘돼요.",
+    "{user}, 제가 옆에서 계속 지켜볼게요.",
+    "{user}, 오늘 기분 좋은 일 하나 떠올려봐요.",
+    "{user}, 발목 살살 돌려서 풀어줘요.",
+    "{user}, 좋아하는 간식 냉장고에 있어요?",
+    "{user}, 잠깐 창문 열고 환기해봐요.",
+    "{user}, 오늘도 제가 응원단장이에요.",
+    "{user}, 리듬 타면서 가볍게 몸 흔들어봐요.",
+]
+_IDLE_POOL_MORNING = [
+    "{user}, 좋은 아침이에요, 오늘도 가볍게 시작해요.",
+    "{user}, 아침 공기 마시고 정신 차려봐요.",
+    "{user}, 오늘 첫 곡은 뭐로 틀까요?",
+    "{user}, 아침 식사는 챙겼어요?",
+]
+_IDLE_POOL_AFTERNOON = [
+    "{user}, 오후도 힘내요, 졸리면 잠깐 걸어요.",
+    "{user}, 점심 맛있게 먹었어요?",
+    "{user}, 오후 햇살 좋을 때 창가 봐요.",
+    "{user}, 나른하면 물 한 잔이 약이에요.",
+]
+_IDLE_POOL_EVENING = [
+    "{user}, 저녁이에요, 오늘 하루 수고했어요.",
+    "{user}, 저녁 식사는 뭐 드실 거예요?",
+    "{user}, 하루 마무리 전에 가볍게 정리해요.",
+    "{user}, 밤 작업은 무리하지 않게 해요.",
+]
+_IDLE_POOL_NIGHT = [
+    "{user}, 늦은 시간이에요, 슬슬 쉬는 게 어때요?",
+    "{user}, 밤에는 눈이 더 피곤해요, 조심해요.",
+    "{user}, 자기 전에 물 한 잔 마셔요.",
+    "{user}, 오늘은 이쯤에서 마무리해도 좋아요.",
+]
+_IDLE_BANNED = ("멤버", "교육", "훈련", "팀원", "개인화", "고객 만족", "계획으로 가보")
+_idle_bag: list[str] = []
+_idle_bag_lock = threading.Lock()
+_idle_last_text = ""
+
+
+def _idle_pool_for_now() -> list[str]:
+    hour = time.localtime().tm_hour
+    if 5 <= hour < 11:
+        extra = _IDLE_POOL_MORNING
+    elif 11 <= hour < 17:
+        extra = _IDLE_POOL_AFTERNOON
+    elif 17 <= hour < 23:
+        extra = _IDLE_POOL_EVENING
+    else:
+        extra = _IDLE_POOL_NIGHT
+    return list(_IDLE_POOL_COMMON) + list(extra)
+
+
+def _valid_idle_text(text: str) -> bool:
+    if not (15 <= len(text) <= 60):
+        return False
+    if any(w in text for w in _IDLE_BANNED):
+        return False
+    # Korean only apart from the latin in the call name: reject CJK/kana/emoji.
+    if re.search(r"[\u4e00-\u9fff\u3040-\u30ff\U0001f300-\U0001faff\u2600-\u27bf]", text):
+        return False
+    return bool(HANGUL_RE.search(text))
+
+
 def generate_idle_sentence_ollama(model: str, char_name: str, recent: list[str], user_call: str = DEFAULT_USER_CALL_NAME) -> str:
-    avoid_clause = ""
-    if recent:
-        avoid_lines = "\n".join(f"- {t}" for t in recent[-5:])
-        avoid_clause = f"\n최근에 이미 말한 문장들이니 중복하지 마:\n{avoid_lines}\n"
-    system_prompt = (
-        f"너는 {user_call}을(를) 보좌하는 귀엽고 든든한 AI 데스크톱 Companion '{char_name}'이야. "
-        f"{user_call}께 짧은 보고 또는 응원 톤으로 한국어 한 문장(15~45자)만 자연스럽게 말해줘. "
-        "따옴표, 이모지, 마크다운, 설명 없이 오직 말할 한 문장만 출력해."
-    )
-    user_prompt = f"지금 시간은 {time.strftime('%H:%M')}야. {user_call}께 건넬 새로운 한 문장을 만들어줘.{avoid_clause}"
-    text = local_chat_completion(
-        [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-        temperature=0.8, max_tokens=80, timeout=30,
-    )
-    text = text.replace("\n", " ").strip().strip('"').strip("'").strip("「」")
-    if len(text) > 120:
-        text = text[:120].rstrip()
-    if not text:
-        raise RuntimeError("Ollama returned empty idle sentence")
-    return text
+    # Name kept for call-site compatibility; no longer calls Ollama (2026-12-30).
+    global _idle_last_text
+    recent_set = set(recent or [])
+    with _idle_bag_lock:
+        for _ in range(3):
+            if not _idle_bag:
+                bag = _idle_pool_for_now()
+                random.shuffle(bag)
+                # Avoid the same line right after a refill boundary.
+                if bag and bag[-1].format(user=user_call) == _idle_last_text and len(bag) > 1:
+                    bag[-1], bag[0] = bag[0], bag[-1]
+                _idle_bag.extend(bag)
+            while _idle_bag:
+                text = _idle_bag.pop().format(user=user_call)
+                if text == _idle_last_text or text in recent_set:
+                    continue
+                if not _valid_idle_text(text):
+                    continue
+                _idle_last_text = text
+                return text
+    raise RuntimeError("idle pool exhausted")
+
 
 
 def get_chat_config() -> dict[str, Any]:
@@ -802,13 +900,13 @@ def idle_loop() -> None:
         except Exception as exc:
             now = time.time()
             with state_lock:
-                last_idle_skip_reason = f"ollama_error:{type(exc).__name__}"
+                last_idle_skip_reason = f"idle_error:{type(exc).__name__}"
                 idle_in_flight = False
                 should_log = (now - last_ollama_error_log_at) >= 60.0
                 if should_log:
                     last_ollama_error_log_at = now
             if should_log:
-                print(f"[IDLE] Ollama unavailable/error (quiet skip): {exc}", flush=True)
+                print(f"[IDLE] Idle line unavailable/error (quiet skip): {exc}", flush=True)
             continue
 
         # Re-check priority before enqueueing
@@ -2080,7 +2178,7 @@ class NotifyHandler(BaseHTTPRequestHandler):
                 pass
             print(f"[NOTIFY #{req_id}] Preempting active idle playback (sapi_terminated={sapi_to_kill is not None})!", flush=True)
         elif was_idle_inflight:
-            print(f"[NOTIFY #{req_id}] Cancelling in-flight idle Ollama generation!", flush=True)
+            print(f"[NOTIFY #{req_id}] Cancelling in-flight idle generation!", flush=True)
 
         enqueue_speech(
             {
